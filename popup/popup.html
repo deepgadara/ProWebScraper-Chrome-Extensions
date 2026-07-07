@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProWebScraper Listing Counter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">PWS</span>
+      <h1>Listing Counter</h1>
+    </div>
+    <p class="subtitle">Count product cards &amp; collect detail URLs</p>
+  </header>
+
+  <section class="controls">
+    <div class="field">
+      <label for="listingUrls">Listing URLs <span class="hint">(one per line — leave empty to scan current tab)</span></label>
+      <textarea id="listingUrls" rows="4" placeholder="https://example.com/category/shoes&#10;https://example.com/category/bags"></textarea>
+    </div>
+    <div class="field">
+      <label for="maxPages">Max pages per listing</label>
+      <input type="number" id="maxPages" value="50" min="1" max="500" />
+    </div>
+    <div class="buttons">
+      <button id="btnQuick" class="btn secondary">Quick Count</button>
+      <button id="btnStart" class="btn primary">Start Full Scan</button>
+      <button id="btnStop" class="btn danger" disabled>Stop</button>
+    </div>
+  </section>
+
+  <section class="status" id="statusSection">
+    <div class="status-grid">
+      <div class="stat">
+        <span class="stat-label">Status</span>
+        <span class="stat-value" id="statusText">Ready</span>
+      </div>
+      <div class="stat" id="listingStat" hidden>
+        <span class="stat-label">Listing</span>
+        <span class="stat-value" id="listingProgress">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Page</span>
+        <span class="stat-value" id="pageNum">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Cards (page)</span>
+        <span class="stat-value" id="cardCount">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Cards (listing)</span>
+        <span class="stat-value" id="listingCards">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Grand Total Cards</span>
+        <span class="stat-value highlight" id="totalCards">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total URLs</span>
+        <span class="stat-value highlight" id="totalCount">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pagination</span>
+        <span class="stat-value" id="paginationType">-</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="listing-breakdown" id="listingBreakdown" hidden>
+    <h2>Listing Results</h2>
+    <div id="listingBreakdownList"></div>
+  </section>
+
+  <section class="results" id="resultsSection" hidden>
+    <div class="results-header">
+      <h2>Product URLs <span id="urlCount">(0)</span></h2>
+      <div class="result-actions">
+        <button id="btnCopy" class="btn small">Copy All</button>
+        <button id="btnExport" class="btn small">Export CSV</button>
+      </div>
+    </div>
+    <ul id="urlList" class="url-list"></ul>
+  </section>
+
+  <footer>
+    <p>Works on listing pages with click, scroll &amp; infinite pagination</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
